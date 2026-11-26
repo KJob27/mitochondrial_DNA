@@ -1,0 +1,14 @@
+Strain;Description;comment;auxotrophic marker;scientific description;mtDNA concentration norm on WT;St. Dev;Pooled mtDNA conc. Norm on WT;St.Dev
+ASY20;diploid wild-type;;;wt diploid;1;0,25;;
+ASY46;diploid hemizygous deletion Mip1 Abf2;;TRP1;?mip1 ?abf2 / MIP1 ABF2;0,66;0,15;;
+AFY3;diploid hemizygous deletion Mip1 Abf2 Rim1;;TRP1, HIS3;?mip1 ?abf2 ?rim1 / MIP1 ABF2 RIM1;0,55;0,11;;
+AFY25;diploid hemizygous deletion Mip1 Abf2 Rim1 Hmi1;;;?mip1 ?abf2 ?rim1 ?hmi1/ MIP1 ABF2 RIM1 HMI1;0,62;0,12;;
+MMY116_2c;haploid wild-type;;;wt haploid;1;0,064483542;;
+ASY59_4;haploid additional Mip1 Abf2;"""original""";TRP1, URA3;WT + Abf2 + Mip1;1,552905505;0,126464502;1,516317394;0,108998817
+AFY098-1;haploid additional Mip1 Abf2;"""new 1""";TRP1, URA3;WT + Abf2 + Mip1;1,513802506;0,105776783;;
+AFY098-2;haploid additional Mip1 Abf2;"""new2""";TRP1, URA3;WT + Abf2 + Mip1;1,557198902;0,084620819;;
+AFY57;haploid additional Mip1 Abf2 Rim1;"""original""";TRP1, URA3, LEU2;WT + Abf2 + Mip1 + Rim1;1,818008003;0,208673247;1,7888154;0,174975071
+AFY101-2;haploid additional Mip1 Abf2 Rim1;"""new 1""";TRP1, URA3, LEU2;WT + Abf2 + Mip1 + Rim1;1,728928403;0,172038981;;
+AFY102-1;haploid additional Mip1 Abf2 Rim1;"""new2""";TRP1, URA3, LEU2;WT + Abf2 + Mip1 + Rim1;1,776775528;0,074671453;;
+AFY074-1;haploid twice additional Mip1 Abf2 Rim1;;TRP1, URA3, LEU2, HIS3;WT + Abf2 + Mip1 + Rim1 + Abf2 + Mip1 + Rim1;2,250934387;0,125078805;;
+AFY55_5;haploid additional Mip1 Abf2 Rim1 Hmi1;;TRP1, URA3, LEU2, HIS3;WT+Abf2+Mip1+Hmi1+Rim1;1,75;0,071;;

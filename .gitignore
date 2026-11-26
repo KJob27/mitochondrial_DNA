@@ -1,0 +1,17 @@
+# Everything the scripts produce. Nothing here needs to be in git: running
+# 01_qc_preprocessing_deseq.py and 02_figures_4abd.py creates it all again.
+dataframes/
+results/
+
+# What IS in git, on purpose:
+#   data/                 the inputs, so the analysis can be reproduced
+#   results_previous_run/ the tables the original notebooks exported,
+#                         which 04_check_results.py compares against
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
