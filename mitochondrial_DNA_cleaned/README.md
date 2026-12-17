@@ -7,6 +7,13 @@ Code for figures 4a, 4b, 4d, 5a and 5b of
 
 This script provides the code for the analysis for investigating how mtDNA copy number affects the expression of mtDNA-encoded genes. Here,  transcriptomes of haploid and diploid strains with altered mtDNA copy number as well ass the corresponding proteome are analysed. Running the first script, 01_preprocessing_deseq2.py, preprocesses the data and performs the differential gene expression analysis to receive the log2fold changes needed for the further analysis in this script. 
 
+## Datasets
+/RNA_seq_Novogene: contains count matrices from RNAseq (4 rounds)
+/Proteomics data: contains protein data and OXPHOS gene_id, gene_name and metadata
+
+
+
+
 Here the following analysis is performed for the figures:
 
 1. figure 4a: calculating the slope and Spearman correlation coefficient of this relative transcript (or protein) abundance and the relative mtDNA concentration
