@@ -20,7 +20,7 @@ python 02_figures_4abd_5ab.py        # Spearman correlation per gene and protein
 `results/plots/`. Environment: Python 3.9 with pydeseq2 0.4.12, pandas, numpy, scipy,
 statsmodels, matplotlib and openpyxl.
 
-## Figures
+## Scripts/Figures
 
 | file in `results/plots/` | panel |
 | --- | --- |
