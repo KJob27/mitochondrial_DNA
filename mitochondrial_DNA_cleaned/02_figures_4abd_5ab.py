@@ -1,7 +1,17 @@
 """
 How do certain genes/proteins respond to the change in mitochondrial DNA copy number?
 
-Figures (a, 4b, 4d, 5a and 5b from paper) written to results/plots/:
+Figures 4a, 4b, 4d, 5a and 5b from paper:
+
+For one gene, each of the nine strains gives one point: the measured mtDNA
+concentration of the strain (x) and the fold change of the gene in that strain (y),
+both normalised on the respective wild type. RNA fold changes come from DESeq2
+(01_preprocessing_deseq2.py), protein fold changes from the TMT proteomics. For every
+gene and protein this gives a slope calculated through a linear fit passing through (x,y) =
+1,1), here lays the wild type by definition. From these the spearman correlation including its p-values is calculated,
+corrected for multiple testing using the Benjamini-Hochberg to receive the adjusted p-values
+
+Figures, written to results/plots/:
 
   figure_4a   fold change vs mtDNA concentration (mTDNA copy number) for tRNA-THR (tT(XXX)Q2) and MAK5 (YBR142W). 
     These are the example genes in the paper
@@ -25,7 +35,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
 from scipy.optimize import curve_fit
-from scipy.stats import spearmanr, fisher_exact
+from scipy.stats import spearmanr
 from statsmodels.stats.multitest import multipletests
 
 
@@ -132,9 +142,6 @@ def correlate_with_mtdna(fold_change, mtdna, remove=()):
     res = res[~res['id'].isin(remove)].dropna(subset=['spear_pval']).copy()
     res['spear_padj'] = multipletests(res['spear_pval'], method='fdr_bh')[1]
     return res
-
-def format_p(p):
-    return f'{p:.1e}' if p < 0.001 else f'{p:.2f}'
 
 
 def save(fig, name):
@@ -248,9 +255,6 @@ print(f'protein: {len(protein)} proteins, {protein["mito_encoded"].sum()} mitoch
       f'encoded, {protein["oxphos_complex"].notna().sum()} OXPHOS subunits\n')
 
 
-#### ---------------------------- Figures in paper ------------------------------- ###
-
-
 ## ============================== FIGURE 4a ===================================== ##
 
 EXAMPLE_GENES = [   # gene ID, name, colour, marker
@@ -302,8 +306,6 @@ def volcano(res, key, in_set, set_label, rest_label, set_color, title, filename,
     """
     res = res.assign(y=-np.log10(res['spear_padj']))
     group, rest = res[in_set], res[~in_set]
-    table, p = fisher_on_sign(group['corr_spear'], rest['corr_spear'])
-    d = cohens_d(group['corr_spear'], rest['corr_spear'])
 
     fig, ax = plt.subplots(figsize=(6.5, 4.8))
     ax.scatter(rest['corr_spear'], rest['y'], s=10, color=REST_COLOR, label=rest_label)
@@ -339,8 +341,7 @@ def volcano(res, key, in_set, set_label, rest_label, set_color, title, filename,
     ax.set_xlim(-1.08, 1.08)
     ax.set_xlabel('Spearman correlation')
     ax.set_ylabel('-log$_{10}$ (p-adj)')
-    ax.set_title(f'{title}\nFisher\'s exact test p = {format_p(p)}, Cohen\'s d = {d:.2f}',
-                 fontsize=11)
+    ax.set_title(title, fontsize=11)
     # framealpha=1: no transparency, which the .eps format does not support
     ax.legend(handles=handles if by_complex else None, fontsize=8, loc='upper center',
               framealpha=1)
@@ -348,9 +349,7 @@ def volcano(res, key, in_set, set_label, rest_label, set_color, title, filename,
     save(fig, filename)
 
     print(f'{title}: {len(group)} {set_label} vs {len(rest)} {rest_label}')
-    print(f'   mean rho {group["corr_spear"].mean():.3f} vs {rest["corr_spear"].mean():.3f}, '
-          f'rho > 0 / <= 0: {table[0][0]}/{table[1][0]} vs {table[0][1]}/{table[1][1]}')
-    print(f'   Fisher\'s exact test p = {p:.2e}, Cohen\'s d = {d:.2f}')
+    print(f'   mean rho {group["corr_spear"].mean():.3f} vs {rest["corr_spear"].mean():.3f}')
 
 
 ## ============================== FIGURE 4b ===================================== ##
