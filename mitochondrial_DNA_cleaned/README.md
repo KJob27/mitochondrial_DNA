@@ -7,23 +7,7 @@ Code for figures 4a, 4b, 4d, 5a and 5b of
 
 This script provides the code for the analysis for investigating how mtDNA copy number affects the expression of mtDNA-encoded genes. Here,  transcriptomes of haploid and diploid strains with altered mtDNA copy number as well ass the corresponding proteome are analysed. Running the first script, 01_preprocessing_deseq2.py, preprocesses the data and performs the differential gene expression analysis to receive the log2fold changes needed for the further analysis in this script. 
 
-## Datasets
 
-1. /RNA_seq_Novogene: contains count matrices from RNAseq (4 rounds)
-2. /Proteomics data: contains protein data and OXPHOS gene_id, gene_name and metadata
-
-
-
-## Scripts
-
-
-Here the following analysis is performed for the figures:
-
-1. figure 4a: calculating the slope and Spearman correlation coefficient of this relative transcript (or protein) abundance and the relative mtDNA concentration
-2. figure 4b: volcano plot of the spearman correlation of the mitochondrial encoded genes vs nuclear encoded genes
-3. figure 4d: Same slope/spearman correlation calculation as above but for protein level
-4. figure 5a: Same slope/spearman correlation analysis as above to understand how copy number changes affect the expression of nuclear-encoded OXPHOS genes
-5. figure 5b: as 5a) but on protein level
 
 ## How to run
 
@@ -40,11 +24,11 @@ statsmodels, matplotlib and openpyxl.
 
 | file in `results/plots/` | panel |
 | --- | --- |
-| `figure_4a` | RNA fold change vs mtDNA concentration for tRNA-THR (`tT(XXX)Q2`) and MAK5 (`YBR142W`) |
-| `figure_4b` | RNA: Spearman correlation vs adjusted p-value, mitochondrially vs nuclear encoded genes |
-| `figure_4d` | the same at the protein level |
-| `figure_5a` | RNA: OXPHOS subunits vs all other transcripts |
-| `figure_5b` | protein: OXPHOS subunits vs all other proteins |
+| `figure_4a` | calculating the slope and Spearman correlation coefficient of this relative transcript (or protein) abundance and the relative mtDNA concentration (for tRNA-THR (`tT(XXX)Q2`) and MAK5 (`YBR142W`) |
+| `figure_4b` | RNA: Volcano plot of the spearman correlation of the mitochondrial encoded genes vs nuclear encoded genes|
+| `figure_4d` | Same slope/spearman correlation calculation as above but for protein level|
+| `figure_5a` | RNA: Same slope/spearman correlation analysis as above to understand how copy number changes affect the expression of nuclear-encoded OXPHOS subunits vs all other genes |
+| `figure_5b` | Same slope/spearman correlation analysis on the protein level: OXPHOS subunits vs all other proteins |
 
 ## Data
 
