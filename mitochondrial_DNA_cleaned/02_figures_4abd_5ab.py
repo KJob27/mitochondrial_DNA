@@ -1,29 +1,14 @@
 """
-02 - Dependence of RNA and protein levels on the mtDNA concentration
-====================================================================
+How do certain genes/proteins respond to the change in mitochondrial DNA copy number?
 
-Figures 4a, 4b, 4d, 5a and 5b.
+Figures (a, 4b, 4d, 5a and 5b from paper) written to results/plots/:
 
-For one gene, each of the nine strains gives one point: the measured mtDNA
-concentration of the strain (x) and the fold change of the gene in that strain (y),
-both normalised on the respective wild type. RNA fold changes come from DESeq2
-(01_preprocessing_deseq2.py), protein fold changes from the TMT proteomics. For every
-gene and protein this gives
-
-  slope   of a linear fit forced through (1, 1), where the wild type sits by definition
-  rho     the Spearman correlation coefficient, with Benjamini-Hochberg adjusted p-values
-
-Figures, written to results/plots/:
-
-  figure_4a   fold change vs mtDNA concentration for tRNA-THR (tT(XXX)Q2) and MAK5 (YBR142W)
-  figure_4b   RNA: rho vs adjusted p-value, mitochondrially vs nuclear encoded
-  figure_4d   protein: the same
-  figure_5a   RNA: OXPHOS subunits vs all other transcripts
-  figure_5b   protein: OXPHOS subunits vs all other proteins
-
-In 4b, 4d, 5a and 5b the dashed lines are the group means, the dotted line is an adjusted
-p-value of 0.05, and the two groups are compared with a two-sided Fisher's exact test on
-the sign of rho and with Cohen's d.
+  figure_4a   fold change vs mtDNA concentration (mTDNA copy number) for tRNA-THR (tT(XXX)Q2) and MAK5 (YBR142W). 
+    These are the example genes in the paper
+  figure_4b   RNA: spearman rho vs adjusted p-value, mitochondrially vs nuclear encoded
+  figure_4d   protein: same as for RNA
+  figure_5a   RNA: Oxphos subunits vs all other transcripts
+  figure_5b   protein: Oxphos subunits vs all other proteins
 
 Tables, written to dataframes/: slope_spearman_RNA.csv, slope_spearman_protein.csv,
 figure_4a_points.csv
@@ -31,8 +16,9 @@ figure_4a_points.csv
 Run 01_preprocessing_deseq2.py first.
 """
 
-from pathlib import Path
+# load packages
 
+from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -52,18 +38,22 @@ PLOT_DIR = BASE / "results" / "plots"
 PLOT_DIR.mkdir(parents=True, exist_ok=True)
 
 # input data
+
 # mtDNA concentration per strain, normalised on the respective wild type
 MTDNA_PER_STRAIN = DATA / "RNA_Seq_Novogene" / "extra" / "mtDNA per strain for Kim.xlsx"
-# TMT proteomics: one sheet with the haploid, one with the diploid strains
+
+# proteomics data: two different sheets for haploid and diploid strains
+
 PROTEOMICS = DATA / "Proteomics_data" / "20250408_Kurt_MitoExperiments_UPDATED.xlsx"
 PROTEOMICS_SHEET_HAPLOID = "20250330_Kurt_mito_Exp1_Deep"
 PROTEOMICS_SHEET_DIPLOID = "20250330_Kurt_mito_Exp2_Deep"
+
 # OXPHOS subunits: gene_name and gene_id
 OXPHOS_GENES = DATA / "Proteomics_data" / "oxphosMt.csv"
 # OXPHOS subunits: Complex and Protein (name)
 OXPHOS_COMPLEXES = DATA / "Proteomics_data" / "OXPHOS.xlsx"
 
-# written by 01_preprocessing_deseq2.py
+# received from  01_preprocessing_deseq2.py
 GENE_ANNOTATION = DF_DIR / "gene_annotation.csv"
 DESEQ2_RESULT = DF_DIR / "deseq2_{}.csv"
 
@@ -71,6 +61,7 @@ DESEQ2_RESULT = DF_DIR / "deseq2_{}.csv"
 ## --------------------------------- strains ----------------------------------- ##
 
 # strain -> DESeq2 comparison against its wild type (written by 01)
+
 STRAIN_TO_COMPARISON = {
     'ASY46':    'diploid_double_del',
     'AFY3':     'diploid_triple_del',
@@ -83,25 +74,23 @@ STRAIN_TO_COMPARISON = {
     'AFY074':   'haploid_triple_add_2x',
 }
 
-# the strain names in MTDNA_PER_STRAIN are written differently than in the count tables
+# adjusting the names
 COPY_NUMBER_STRAIN_NAMES = {
     'ASY020': 'ASY20', 'ASY046': 'ASY46', 'AFY003': 'AFY3', 'MMY116': 'MMY116_2c',
     'ASY059': 'ASY59_4', 'AFY057': 'AFY57', 'AFY098-1': 'AFY98_1', 'AFY098-2': 'AFY98_2',
     'AFY101-2': 'AFY101_2', 'AFY102-1': 'AFY102', 'AFY074': 'AFY074',
 }
 
-# genes that are changed by the strain construction and not by the mtDNA copy number;
-# they are removed before the correlation analysis
+# removing manipulated genes from the analysis:
 GENES_TO_REMOVE = [
-    'YOR330C', 'YMR072W', 'YCR028C-A',                          # MIP1, ABF2, RIM1
-    'YDR007W', 'YOR202W', 'YEL021W', 'YCL018W',                 # markers TRP1, HIS3, URA3, LEU2
-    'YOR331C', 'YOR332W', 'YMR070W', 'YCR030C', 'YOR329W-A',    # neighbours of the modified loci
-    'YMR071C',                                                  # TVP18, partly in the ABF2 promoter
-    'RDN37-2',                                                  # rDNA repeat
+    'YOR330C', 'YMR072W', 'YCR028C-A',                          
+    'YDR007W', 'YOR202W', 'YEL021W', 'YCL018W',                 
+    'YOR331C', 'YOR332W', 'YMR070W', 'YCR030C', 'YOR329W-A',    
+    'YMR071C',                                                  
+    'RDN37-2',                                                  
 ]
 
-# mitochondrially encoded proteins detected by the proteomics (AI1M, AI2M: COX1 intron-
-# encoded proteins, CYB: Cob, RMAR: Var1)
+# 8 proteins from the mitochondrial encoded genees
 MITO_ENCODED_PROTEINS = ['AI1M_YEAST', 'AI2M_YEAST', 'COX1_YEAST', 'COX2_YEAST',
                          'CYB_YEAST', 'RMAR_YEAST']
 
@@ -110,10 +99,13 @@ MIN_UNIQUE_PEPTIDES = 3     # proteins are used if identified with at least 3 un
 
 ## ---------------------------- functions ---------------------------------------- ##
 
+# linear fit passing through (x,y) = (1,1)
 def linear_through_1(x, a):
     """linear function through (1, 1), where the wild type is"""
     return a * x + (1 - a)
 
+
+# spearman correlation and slope calculation
 
 def correlate_with_mtdna(fold_change, mtdna, remove=()):
     """
@@ -140,20 +132,6 @@ def correlate_with_mtdna(fold_change, mtdna, remove=()):
     res = res[~res['id'].isin(remove)].dropna(subset=['spear_pval']).copy()
     res['spear_padj'] = multipletests(res['spear_pval'], method='fdr_bh')[1]
     return res
-
-
-def fisher_on_sign(rho_set, rho_rest):
-    """two-sided Fisher's exact test on (rho > 0, rho <= 0) x (set, rest)"""
-    table = [[int((rho_set > 0).sum()), int((rho_rest > 0).sum())],
-             [int((rho_set <= 0).sum()), int((rho_rest <= 0).sum())]]
-    return table, fisher_exact(table, alternative='two-sided')[1]
-
-
-def cohens_d(a, b):
-    """Cohen's d: difference of the means divided by sqrt((var_a + var_b) / 2)"""
-    a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
-    return (a.mean() - b.mean()) / np.sqrt((a.var(ddof=1) + b.var(ddof=1)) / 2)
-
 
 def format_p(p):
     return f'{p:.1e}' if p < 0.001 else f'{p:.2f}'
@@ -244,6 +222,7 @@ DIPLOID_CONDITIONS = {
 }
 
 
+# calculating FC of protein data
 def protein_fold_change(sheet, conditions, wild_type):
     """fold change (proteins x strains) against the wild type of the same experiment"""
     exp = pd.read_excel(PROTEOMICS, sheet_name=sheet)
@@ -267,6 +246,9 @@ protein.to_csv(DF_DIR / "slope_spearman_protein.csv", index=False)
 
 print(f'protein: {len(protein)} proteins, {protein["mito_encoded"].sum()} mitochondrially '
       f'encoded, {protein["oxphos_complex"].notna().sum()} OXPHOS subunits\n')
+
+
+#### ---------------------------- Figures in paper ------------------------------- ###
 
 
 ## ============================== FIGURE 4a ===================================== ##
