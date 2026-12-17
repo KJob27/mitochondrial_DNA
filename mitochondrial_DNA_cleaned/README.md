@@ -5,11 +5,15 @@ Code for figures 4a, 4b, 4d, 5a and 5b of
 > Benedikt A, Job K, *et al.* Retrograde signalling mediates cellular adaptation to mitochondrial
 > DNA copy number alterations. *bioRxiv* (2026). https://doi.org/10.64898/2026.04.22.720057
 
-Nine budding yeast strains with altered mtDNA copy number (haploid strains with additional
-copies of *MIP1*, *ABF2* and *RIM1*, diploid strains with hemizygous deletions) are compared
-with their wild type, at the RNA level with DESeq2 and at the protein level with TMT
-proteomics. For every gene and protein, the fold change is then correlated (Spearman) with
-the measured mtDNA concentration of the strains.
+This script provides the code for the analysis for investigating how mtDNA copy number affects the expression of mtDNA-encoded genes. Here,  transcriptomes of haploid and diploid strains with altered mtDNA copy number as well ass the corresponding proteome are analysed. Running the first script, 01_preprocessing_deseq2.py, preprocesses the data and performs the differential gene expression analysis to receive the log2fold changes needed for the further analysis in this script. 
+
+Here the following analysis is performed for the figures:
+
+1. figure 4a: calculating the slope and Spearman correlation coefficient of this relative transcript (or protein) abundance and the relative mtDNA concentration
+2. figure 4b: volcano plot of the spearman correlation of the mitochondrial encoded genes vs nuclear encoded genes
+3. figure 4d: Same slope/spearman correlation calculation as above but for protein level
+4. figure 5a: Same slope/spearman correlation analysis as above to understand how copy number changes affect the expression of nuclear-encoded OXPHOS genes
+5. figure 5b: as 5a) but on protein level
 
 ## How to run
 
