@@ -1,20 +1,10 @@
 """
 How do certain genes/proteins respond to the change in mitochondrial DNA copy number?
 
-Figures 4a, 4b, 4d, 5a and 5b from paper:
-
-For one gene, each of the nine strains gives one point: the measured mtDNA
-concentration of the strain (x) and the fold change of the gene in that strain (y),
-both normalised on the respective wild type. RNA fold changes come from DESeq2
-(01_preprocessing_deseq2.py), protein fold changes from the TMT proteomics. For every
-gene and protein this gives a slope calculated through a linear fit passing through (x,y) =
-1,1), here lays the wild type by definition. From these the spearman correlation including its p-values is calculated,
-corrected for multiple testing using the Benjamini-Hochberg to receive the adjusted p-values
-
-Figures, written to results/plots/:
+Figures 4a, 4b, 4d, 5a and 5b from paper written to results/plots/:
 
   figure_4a   fold change vs mtDNA concentration (mTDNA copy number) for tRNA-THR (tT(XXX)Q2) and MAK5 (YBR142W). 
-    These are the example genes in the paper
+     -> These are the example genes in the paper
   figure_4b   RNA: spearman rho vs adjusted p-value, mitochondrially vs nuclear encoded
   figure_4d   protein: same as for RNA
   figure_5a   RNA: Oxphos subunits vs all other transcripts
